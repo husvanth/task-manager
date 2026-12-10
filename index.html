@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple task manager to organize your day."
+    />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styling.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div class="brand-mark" aria-hidden="true">✓</div>
+        <div>
+          <p class="eyebrow">YOUR PERSONAL SPACE</p>
+          <h1>Task Manager</h1>
+        </div>
+      </header>
+
+      <section class="task-panel" aria-labelledby="tasks-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">MAKE TODAY COUNT</p>
+            <h2 id="tasks-heading">Your tasks</h2>
+          </div>
+          <p class="task-count" id="task-count" aria-live="polite">0 tasks</p>
+        </div>
+
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="task-input">New task</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            maxlength="200"
+            placeholder="What needs to get done?"
+            autocomplete="off"
+            required
+          />
+          <button class="add-button" type="submit">
+            <span aria-hidden="true">+</span>
+            Add task
+          </button>
+        </form>
+
+        <p
+          class="status-message"
+          id="status-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <ul class="task-list" id="task-list" aria-label="Task list"></ul>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">✦</div>
+          <h3>Nothing on your list yet</h3>
+          <p>Add a task above and take it one step at a time.</p>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <span class="footer-dot" aria-hidden="true"></span>
+        Your tasks are saved on this device
+      </footer>
+    </main>
+  </body>
+</html>
